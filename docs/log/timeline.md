@@ -46,3 +46,8 @@ Installed Raspberry Pi Imager 2.0.8 from the WinGet package after its installer
 hash verified, and confirmed the Imager window opened. Started an interactive
 prompt to create the dedicated, passphrase-protected SSH key. Awaiting the card,
 key confirmation, Pi first boot, wired IPv4 address and trusted host fingerprint.
+
+The owner reported that Imager and Windows could not see the card. Windows
+listed only the four internal drives, and a 32-second check found no removable
+disk or newly enumerated USB device. Suggested a direct USB port and the Pi
+5's built-in Network Install as a fallback using its own microSD slot.
