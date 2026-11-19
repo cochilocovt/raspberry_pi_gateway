@@ -28,5 +28,5 @@ separate from the completed bench checklist.
 | Emulator, durable Pi read path, TLS ingest and custom dashboard | Sol, Terra checks | Deployed on the three-device bench. Grafana stopped and data volume preserved. |
 | Combined stroke results, quality charts, CSV and synthetic trace | Sol, Terra checks | Local application and deterministic fixture tests passed. |
 | Simulator-only command and recovery acceptance | Sol | Local live tests passed. Simulator records reconciled against the database. |
-| Private HTTPS and second-device acceptance | Vaibhav, then Sol | Tailscale Serve requires account-side HTTPS consent. Complete the approved setup, then run the owner demo from a second device. |
+| Private HTTPS and second-device access | Vaibhav, Sol | Tailscale Serve is active. Verified dashboard assets, Viewer sign-in, fresh state, and analytics from the spare laptop. Owner walkthrough of armed simulator controls remains optional. |
 | As-built machine commissioning | Vaibhav, PLC programmer, Sol | Pending released electrical/I/O documents, equipment confirmation, test criteria and supervised read-only commissioning. |

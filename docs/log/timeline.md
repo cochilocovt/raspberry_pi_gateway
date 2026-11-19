@@ -230,3 +230,15 @@ Pi project's tracked source, docs and status in the private Pi repository.
 
 - Disarmed simulator writes after the live tests and verified both Pi services
   active. Removed staged copies of the gateway config and MQTT password.
+
+## 2026-11-19 · Private ETO dashboard access
+
+Vaibhav enabled HTTPS in Tailscale. The existing Serve launch completed and
+proxies the desktop's loopback app on private HTTPS port 443. Verified that
+Funnel is disabled. From the spare laptop, the dashboard hostname resolved to
+the desktop's Tailscale IPv4 address. The application HTML and JavaScript
+returned HTTP 200 with normal certificate validation. Viewer sign-in, the
+authenticated live snapshot, and analytics succeeded. The snapshot was 558 ms
+old, writes were disarmed, and analytics returned 126 strokes. Signed out
+the verification session. The owner's interactive command walkthrough was
+outside this access check.
