@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+lease=/run/eto-gateway-write-until
+case "${1:-}" in
+  off) rm -f -- "$lease"; exit ;;
+  ''|*[!0-9]*) echo "Usage: eto-arm <1-60 minutes|off>" >&2; exit 2 ;;
+esac
+test "$1" -ge 1 && test "$1" -le 60
+umask 022
+temp=$(mktemp /run/eto-lease.XXXXXX)
+trap 'rm -f -- "$temp"' EXIT
+printf '%s\n' "$(( $(date +%s) * 1000 + $1 * 60000 ))" > "$temp"
+chmod 0644 "$temp"
+mv -- "$temp" "$lease"

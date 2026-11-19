@@ -12,7 +12,7 @@ import subprocess
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVICES = {'mosquitto', 'timescaledb', 'ingest', 'grafana'}
+SERVICES = {'mosquitto', 'timescaledb', 'ingest'}
 
 
 def compose(*args, input_text=None):
@@ -40,7 +40,7 @@ def telemetry_ok(data, max_age):
 
 
 def binding_ok(service, address):
-    if service != 'mosquitto':
+    if service not in {'mosquitto', 'eto-mqtt'}:
         return address == '127.0.0.1'
     ip = ipaddress.ip_address(address)
     # The unauthenticated broker belongs on loopback or an RFC1918 home LAN.
@@ -48,9 +48,9 @@ def binding_ok(service, address):
         ipaddress.ip_network('10.0.0.0/8'), ipaddress.ip_network('172.16.0.0/12'), ipaddress.ip_network('192.168.0.0/16'))))
 
 
-def check(machine=None, max_age=30):
+def check(machine=None, max_age=30, eto=False):
     checks = []
-    grafana_port = None
+    app_port = None
     def attempt(name, operation):
         try:
             detail = operation()
@@ -66,7 +66,7 @@ def check(machine=None, max_age=30):
     services = attempt('containers', lambda: parse_services(compose('ps', '--all', '--format', 'json')))
     if services is not None:
         states = {row['Service']: row for row in services}
-        for service in sorted(SERVICES):
+        for service in sorted(SERVICES | ({'eto-app', 'eto-mqtt'} if eto else set())):
             row = states.get(service, {})
             ok = row.get('State') == 'running' and row.get('Health') not in {'unhealthy', 'starting'}
             if service == 'timescaledb':
@@ -74,7 +74,10 @@ def check(machine=None, max_age=30):
             checks.append({'name': service, 'ok': ok,
                            'detail': {'state': row.get('State', 'missing'), 'health': row.get('Health', '')}})
         # Published addresses only; never inspect container environments.
-        for service, target in [('mosquitto', 1883), ('grafana', 3000), ('timescaledb', 5432)]:
+        ports_to_check = [('mosquitto', 1883), ('timescaledb', 5432)]
+        if eto:
+            ports_to_check += [('eto-mqtt', 8883), ('eto-app', 8080)]
+        for service, target in ports_to_check:
             ports = [p for p in states.get(service, {}).get('Publishers') or [] if p['TargetPort'] == target]
             for port in ports:
                 address, number = port['URL'], port['PublishedPort']
@@ -83,8 +86,8 @@ def check(machine=None, max_age=30):
                                'detail': {'host': address, 'port': number}})
                 if not safe:
                     continue
-                if service == 'grafana' and len(ports) == 1:
-                    grafana_port = number
+                if service == 'eto-app' and len(ports) == 1:
+                    app_port = number
                 def connect(host=address, tcp_port=number):
                     with socket.create_connection((host, tcp_port), timeout=3):
                         return 'TCP connection succeeded'
@@ -92,17 +95,18 @@ def check(machine=None, max_age=30):
             if not ports:
                 checks.append({'name': service + '_binding', 'ok': False, 'detail': 'No published port found'})
 
-    def grafana():
-        if grafana_port is None:
-            raise RuntimeError('No single verified loopback Grafana port')
+    def eto_app():
+        if app_port is None:
+            raise RuntimeError('No single verified loopback ETO dashboard port')
         # Never send credentials through an inherited HTTP proxy.
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        with opener.open(f'http://127.0.0.1:{grafana_port}/api/health', timeout=5) as response:
+        with opener.open(f'http://127.0.0.1:{app_port}/healthz', timeout=5) as response:
             data = json.load(response)
         if data.get('database') != 'ok':
-            raise RuntimeError('Grafana internal database is not healthy')
+            raise RuntimeError('ETO dashboard database is not healthy')
         return {'database': data['database'], 'version': data.get('version')}
-    attempt('grafana_http', grafana)
+    if eto:
+        attempt('eto_http', eto_app)
 
     def database():
         text = compose('exec', '-T', 'timescaledb', 'psql', '-X', '-U', 'factory', '-d', 'factory',
@@ -137,10 +141,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--machine', help='Require this machine to be online with fresh telemetry')
     parser.add_argument('--max-age-s', type=float, default=30)
+    parser.add_argument('--eto', action='store_true', help='Require ETO dashboard and broker health')
     args = parser.parse_args()
     if not math.isfinite(args.max_age_s) or args.max_age_s <= 0:
         parser.error('--max-age-s must be positive')
-    result = check(args.machine, args.max_age_s)
+    result = check(args.machine, args.max_age_s, args.eto)
     print(json.dumps(result, indent=2, ensure_ascii=True))
     return 0 if result['status'] == 'pass' else 1
 

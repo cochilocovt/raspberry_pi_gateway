@@ -20,3 +20,13 @@ real PLC. The canonical Pi repository is
 
 An abrupt Pi power-loss test and a reboot of the laptop simulator host remain
 separate from the completed bench checklist.
+
+## ETO & Dose Tester simulator
+
+| Item | Owner | Status |
+|---|---|---|
+| Emulator, durable Pi read path, TLS ingest and custom dashboard | Sol, Terra checks | Deployed on the three-device bench. Grafana stopped and data volume preserved. |
+| Combined stroke results, quality charts, CSV and synthetic trace | Sol, Terra checks | Local application and deterministic fixture tests passed. |
+| Simulator-only command and recovery acceptance | Sol | Local live tests passed. Simulator records reconciled against the database. |
+| Private HTTPS and second-device acceptance | Vaibhav, then Sol | Tailscale Serve requires account-side HTTPS consent. Complete the approved setup, then run the owner demo from a second device. |
+| As-built machine commissioning | Vaibhav, PLC programmer, Sol | Pending released electrical/I/O documents, equipment confirmation, test criteria and supervised read-only commissioning. |

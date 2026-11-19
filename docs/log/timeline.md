@@ -192,3 +192,41 @@ measurement chain and approved test requirements are confirmed.
 
 The desktop stack was online at the closeout check. Publishing scope is the
 Pi project's tracked source, docs and status in the private Pi repository.
+
+## 2026-11-19 · ETO & Dose Tester simulator integration
+
+- Added the separate ETO Modbus service on the laptop and the enabled
+  `eto-gateway.service` on the Pi. The laptop stores the indexed stroke
+  history and command decisions. The Pi stores results and the read cursor
+  until the authenticated desktop ingestor confirms the database commit.
+- Backed up TimescaleDB, restored a rehearsal copy, applied the ETO schema
+  twice there, and verified the application role before applying the live
+  additive migration. The original telemetry, database volume, and archived
+  Grafana volume were preserved. Grafana was stopped after the custom app
+  passed HTTP health. The original simulator feed still passed freshness.
+- Confirmed Select Recipe in 1.00 s, Start in 1.28 s, and Stop After This
+  Stroke in 2.14 s through the desktop application. A first integration
+  request exposed a clock-boundary issue in TTL validation. The fixed wire
+  contract carries issued and expiry timestamps, with a regression test
+  for small clock skew and the ten-second TTL cap.
+- Verified 124 strokes over four complete High Dose Pump runs, including
+  four priming strokes. With the first run active, stopped ETO ingest and
+  broker and restarted the Pi relay before bringing the desktop services
+  back. That run recovered all 31 expected strokes. A subsequent comparison
+  matched the content digest of all 125 stored stroke rows from the laptop
+  and desktop, including the earlier stopped run.
+- Parallel Start requests produced one dispatch and one rejection. Pausing
+  ingest before a recipe acknowledgement left the request recorded as sent.
+  Durable simulator evidence confirmed the action after ingest resumed,
+  without re-submission.
+- Playwright rendered Live Test, all seven analytics charts and the
+  force-versus-position drill-down with an overlay. The local browser read
+  20 live state updates, with a 1.476 s measured p95 age. Viewer command
+  submission and CSRF validation both returned HTTP 403.
+- The Pi-only firewall pairs were verified. The desktop could not reach the
+  laptop simulator's Modbus listener, and the laptop could not reach the
+  desktop ETO broker. Tailscale Serve requested tailnet-side consent, so
+  the second-device HTTPS acceptance is pending. See the [ETO runbook](../eto-bench.md).
+
+- Disarmed simulator writes after the live tests and verified both Pi services
+  active. Removed staged copies of the gateway config and MQTT password.

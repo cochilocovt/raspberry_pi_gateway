@@ -1,7 +1,7 @@
 # Raspberry Pi PLC-to-cloud gateway
 
 Vaibhav owns this project. The Pi 5 reads a simulated PLC over Modbus TCP and publishes
-to a separate desktop MQTT, TimescaleDB, ingest and Grafana stack. See
+to the desktop MQTT and TimescaleDB stack. The ETO simulator adds a separate broker and a custom dashboard. See
 [open items](docs/log/open-items.md) and the [setup guide](docs/pi-setup.md).
 
 The canonical Pi repository is [cochilocovt/raspberry_pi_gateway](https://github.com/cochilocovt/raspberry_pi_gateway).
@@ -29,7 +29,7 @@ The canonical Pi repository is [cochilocovt/raspberry_pi_gateway](https://github
   from the root. Validate Compose with `docker compose config --quiet` in `cloud/`.
 - Run `python tools/check_home_lab.py --machine pi-sim-01` to check freshness as well as
   services. Keep the MQTT listener loopback-only until the LAN binding and firewall are
-  scoped to the bench. Keep PostgreSQL and Grafana loopback-only.
+  scoped to the bench. Keep PostgreSQL and the ETO dashboard loopback-only. Add --eto to check the ETO services.
 - Use ISO 8601 UTC with `Z`. Keep the existing [MQTT contract](docs/data-contract.md).
   Keep configs, secret material, staging artifacts and logs outside Git.
 

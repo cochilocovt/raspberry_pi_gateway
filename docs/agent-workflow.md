@@ -88,9 +88,9 @@ python tools/check_home_lab.py
 python tools/check_home_lab.py --machine pi-sim-01 --max-age-s 30
 ```
 
-Checks Compose validity, required containers/DB health, published addresses and TCP ports, Grafana HTTP health, and a read-only database query. With `--machine`, also requires online status and telemetry age between zero and the supplied limit. Without it, freshness is explicitly **not checked**. An offline `setup-check` test machine should fail freshness; that is expected. Exit 0 means the requested scope passed; exit 1 means a check failed.
+Checks Compose validity, required containers/DB health, published addresses and TCP ports, a read-only database query, and ETO dashboard HTTP health when --eto is supplied. With `--machine`, also requires online status and telemetry age between zero and the supplied limit. Without it, freshness is explicitly **not checked**. An offline `setup-check` test machine should fail freshness; that is expected. Exit 0 means the requested scope passed; exit 1 means a check failed.
 
-The checker reads no `.env`/credentials, container environments or PLC registers; it publishes no MQTT messages and changes no services. It does not verify the Grafana datasource's password, firewall traversal from another device, a physical machine or command execution. The lead interprets failures and chooses repairs.
+The checker reads no `.env`/credentials, container environments or PLC registers; it publishes no MQTT messages and changes no services. It does not verify browser access through Tailscale, firewall traversal from another device, a physical machine or command execution. The lead interprets failures and chooses repairs.
 
 ## Delegation scorecard
 

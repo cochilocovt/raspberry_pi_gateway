@@ -1,5 +1,9 @@
 # Set up the Raspberry Pi gateway
 
+> Historical setup for the original `pi-sim-01` benchmark at commit `cad5358`.
+> Grafana is retired from the current stack. See the [ETO runbook](eto-bench.md)
+> for the active custom dashboard and the separate simulator profile.
+
 The Pi runs the gateway. The desktop runs the database, broker, ingest and
 Grafana. The spare laptop runs the simulated PLC for final acceptance.
 

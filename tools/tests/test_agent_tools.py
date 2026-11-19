@@ -172,7 +172,7 @@ class HealthTests(unittest.TestCase):
             self.assertTrue(health.binding_ok('mosquitto', address))
         for address in ['0.0.0.0', '::', '8.8.8.8', '100.73.242.65']:
             self.assertFalse(health.binding_ok('mosquitto', address))
-        self.assertFalse(health.binding_ok('grafana', '192.168.1.20'))
+        self.assertFalse(health.binding_ok('eto-app', '192.168.1.20'))
 
     def test_compose_ndjson_array_and_empty(self):
         item = {'Service': 'ingest', 'State': 'running'}
@@ -199,16 +199,16 @@ class HealthTests(unittest.TestCase):
         connect.assert_not_called()
         self.assertEqual(result['status'], 'fail')
 
-    def test_grafana_health_uses_the_published_loopback_port(self):
-        rows = [{'Service': 'grafana', 'State': 'running', 'Publishers': [
-            {'TargetPort': 3000, 'PublishedPort': 3001, 'URL': '127.0.0.1'}]}]
+    def test_eto_health_uses_the_published_loopback_port(self):
+        rows = [{'Service': 'eto-app', 'State': 'running', 'Publishers': [
+            {'TargetPort': 8080, 'PublishedPort': 3080, 'URL': '127.0.0.1'}]}]
         with patch.object(health, 'compose', side_effect=['', json.dumps(rows), '1']), \
                 patch.object(health.socket, 'create_connection'), \
                 patch.object(health.urllib.request, 'build_opener') as build_opener, \
                 patch.object(health.json, 'load', return_value={'database': 'ok'}):
-            result = health.check()
-        build_opener.return_value.open.assert_called_once_with('http://127.0.0.1:3001/api/health', timeout=5)
-        self.assertTrue(next(row['ok'] for row in result['checks'] if row['name'] == 'grafana_http'))
+            result = health.check(eto=True)
+        build_opener.return_value.open.assert_called_once_with('http://127.0.0.1:3080/healthz', timeout=5)
+        self.assertTrue(next(row['ok'] for row in result['checks'] if row['name'] == 'eto_http'))
 
 
 if __name__ == '__main__':

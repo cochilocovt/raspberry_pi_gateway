@@ -1,0 +1,15 @@
+**
+!gateway
+!gateway/eto_gateway
+!gateway/eto_gateway/*.py
+!cloud
+!cloud/eto
+!cloud/eto/requirements.txt
+!cloud/eto/eto_dashboard
+!cloud/eto/eto_dashboard/*.py
+!cloud/eto/web
+!cloud/eto/web/package*.json
+!cloud/eto/web/tsconfig.json
+!cloud/eto/web/index.html
+!cloud/eto/web/src
+!cloud/eto/web/src/**

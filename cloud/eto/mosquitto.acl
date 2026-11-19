@@ -1,0 +1,15 @@
+user eto-pi
+topic write factory/pi-lab/eto-sim-01/eto/v1/state
+topic write factory/pi-lab/eto-sim-01/eto/v1/presence
+topic write factory/pi-lab/eto-sim-01/eto/v1/event
+topic read factory/pi-lab/eto-sim-01/eto/v1/delivery/ack
+topic read factory/pi-lab/eto-sim-01/eto/v1/cmd
+
+user eto-ingest
+topic read factory/pi-lab/eto-sim-01/eto/v1/state
+topic read factory/pi-lab/eto-sim-01/eto/v1/presence
+topic read factory/pi-lab/eto-sim-01/eto/v1/event
+topic write factory/pi-lab/eto-sim-01/eto/v1/delivery/ack
+
+user eto-command
+topic write factory/pi-lab/eto-sim-01/eto/v1/cmd

@@ -28,3 +28,12 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# ETO dashboard build output
+node_modules/
+cloud/eto/web/dist/
+*.sqlite3
+*.sqlite3-*
+
+# Local Playwright CLI captures
+.playwright-cli/
