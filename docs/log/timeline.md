@@ -170,3 +170,12 @@ at about 38 seconds into the boot, and the next check passed with online
 telemetry and reading age 1.227 seconds. Verified live Modbus to the laptop and
 MQTT to the desktop. Evidence is under `logs/deploy/pi-cold-boot-*`. This was
 a clean-shutdown test. Abrupt power loss and desktop reboot remain separate.
+
+## 2026-11-19 · Desktop reboot acceptance
+
+Vaibhav directed that the desktop reboot test be considered complete and
+successful. Recorded owner acceptance. This session independently checked the
+running stack and freshness rather than observing Docker startup during a reboot.
+All four containers were running. Grafana's TimescaleDB datasource returned
+all seven metrics for the latest online Pi sample, with age 1.387 seconds.
+Read-only evidence is in `logs/deploy/desktop-reboot-owner-confirmation-*`.
