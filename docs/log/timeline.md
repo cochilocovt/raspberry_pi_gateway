@@ -60,3 +60,9 @@ After the owner flashed and booted the Pi, the desktop resolved
 `pi-gateway.local` on the LAN. TCP port 22 and SSH key exchange worked.
 Host trust and authentication await a console fingerprint and username.
 Windows SSH Authentication Agent was disabled at the check.
+
+The owner reported a keyboard-layout mismatch at the Pi console and asked to
+change it over SSH. Enabled the Windows SSH agent with Manual startup and
+verified the dedicated key is loaded. The LAN endpoint presented the same
+host key as on first boot. Authentication and layout change await the Imager
+username and explicit host-key trust or independent verification.
