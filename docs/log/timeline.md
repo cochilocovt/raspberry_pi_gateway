@@ -72,3 +72,40 @@ dedicated Windows known-hosts file and verified key-based SSH on the Pi.
 Used Raspberry Pi's keyboard setup tool to change the console layout from
 `in` to `us`. A fresh SSH session verified `XKBLAYOUT="us"` and an active
 keyboard setup service. Physical typing test remains with the owner.
+
+## 2026-11-19 · Pi deployment and bench verification
+
+Vaibhav confirmed the console keyboard works and local sign-in succeeded.
+The Pi was wired at `192.168.1.35`. Debian 13 ran on `aarch64` with Python 3.13.5,
+9.4 GiB initially free, NTP synchronized and a zero throttle flag. Linux reported
+the boot and root partitions on USB storage. The desktop's active route to the
+Pi used Private Wi-Fi at `192.168.1.20`. The two active project firewall rules
+scope ports `18883` and `15020` to the Pi address and that interface. Started
+the temporary desktop simulator and bound the Pi project's broker to that
+address. Verified both ports from the Pi and the database and Grafana loopback
+bindings on the desktop.
+
+- Transferred release `3618a8b` and matched the archive SHA-256 on both machines.
+  Installed the pinned requirements in the on-Pi virtual environment. The live
+  foreground gateway captured 26 complete polls and online freshness. Verified
+  both persistent write settings were disabled. Installed and validated the
+  unit with `systemd-analyze verify` on the Pi, then enabled it as `pi-gateway`.
+- The gateway recovered from a forced main-process failure, PID 2087 to 2122.
+  A clean Pi reboot changed the boot ID and the unit restored fresh telemetry
+  without a console login. The physical power restoration test is separate.
+- The 60-second broker stop recovered 104 complete polls, with zero missing
+  sequences, incomplete polls or duplicate metric rows. Observed Pi telemetry
+  before restarting ingest. Stopping the desktop simulator separately
+  produced `plc: unreachable` while the Pi service stayed active and recovered
+  to `plc: ok` after restarting the simulator.
+- The installed service rejected Start with control disabled. The isolated
+  Pi loopback simulator passed Start and Stop with telemetry confirmation,
+  duplicate ID rejection, expiry and maximum TTL, missing offset, unknown
+  command, LOCAL refusal, and heartbeat-loss stop with fault 9 observed after
+  approximately 5.87 seconds. The database preserved one execution plus the
+  later duplicate rejection. Stopped the temporary control processes and
+  verified port `15021` was no longer listening. Removed the staging uploads.
+- Final infrastructure and freshness checks passed with an online sample age of
+  0.909 seconds. The desktop simulator remains running until the laptop cutover.
+  Evidence is under `logs/deploy/`. Laptop, physical cable, cold power and
+  desktop reboot acceptance remain in [open items](open-items.md).
