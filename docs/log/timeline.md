@@ -157,3 +157,16 @@ after link-up. SSH, Modbus to the laptop, and online database freshness all
 passed. A post-recovery window stored 39 consecutive complete polls. The
 earlier timeout ended before the cable was plugged back in. No service restart
 was needed. Power restoration and the desktop reboot checks remain open.
+
+## 2026-11-19 · Clean Pi power restoration
+
+Captured a healthy baseline and the Pi's boot ID, issued a clean poweroff,
+and observed the gateway's timestamped offline status and loss of SSH before
+requesting power removal and reconnection. The Pi returned with a new boot ID.
+The read-only unit started about 17 seconds into the new boot without a local
+login. The clock was initially about three minutes behind after the power
+cycle, so the freshness check rejected those early readings. NTP synchronized
+at about 38 seconds into the boot, and the next check passed with online
+telemetry and reading age 1.227 seconds. Verified live Modbus to the laptop and
+MQTT to the desktop. Evidence is under `logs/deploy/pi-cold-boot-*`. This was
+a clean-shutdown test. Abrupt power loss and desktop reboot remain separate.
