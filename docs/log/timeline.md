@@ -66,3 +66,9 @@ change it over SSH. Enabled the Windows SSH agent with Manual startup and
 verified the dedicated key is loaded. The LAN endpoint presented the same
 host key as on first boot. Authentication and layout change await the Imager
 username and explicit host-key trust or independent verification.
+
+The owner approved the host key observed on the home LAN. Pinned it in a
+dedicated Windows known-hosts file and verified key-based SSH on the Pi.
+Used Raspberry Pi's keyboard setup tool to change the console layout from
+`in` to `us`. A fresh SSH session verified `XKBLAYOUT="us"` and an active
+keyboard setup service. Physical typing test remains with the owner.
