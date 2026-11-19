@@ -39,3 +39,10 @@ Sanitized local evidence is under `logs/agent-runs/P04-desktop-smoke/` and
 `logs/agent-runs/P06-desktop-control/`. Pi and laptop commissioning, native
 service and cable/power checks, scoped LAN exposure and a desktop reboot window
 remain in [open items](open-items.md).
+
+## 2026-11-19 · First-boot preparation
+
+Installed Raspberry Pi Imager 2.0.8 from the WinGet package after its installer
+hash verified, and confirmed the Imager window opened. Started an interactive
+prompt to create the dedicated, passphrase-protected SSH key. Awaiting the card,
+key confirmation, Pi first boot, wired IPv4 address and trusted host fingerprint.
