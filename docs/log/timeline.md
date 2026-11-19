@@ -109,3 +109,32 @@ bindings on the desktop.
   0.909 seconds. The desktop simulator remains running until the laptop cutover.
   Evidence is under `logs/deploy/`. Laptop, physical cable, cold power and
   desktop reboot acceptance remain in [open items](open-items.md).
+
+## 2026-11-19 · Laptop cutover and three-device verification
+
+Vaibhav put the spare laptop on Wi-Fi at `192.168.1.10`. Confirmed the host
+identity over the existing scoped management connection and verified the
+old IPC simulator still ran on port `5020`. Installed the verified simulator
+source in a separate `pi-gateway-simulator` Windows service with delayed
+automatic start and the `LocalService` identity. Used the existing pinned
+Python environment and hash-verified NSSM binary.
+
+- Bound the new simulator to the laptop's Wi-Fi IPv4 on `15020`. An existing
+  firewall allowance also permitted the desktop to connect. Added a rule
+  scoped to that listener to block IPv4 sources other than the Pi. The Pi
+  connected and the desktop was blocked on retest. The laptop could not
+  reach the desktop broker, Grafana, or PostgreSQL listeners.
+- The Pi read all seven simulator tags before the cutover. Changed only
+  its PLC host and kept the pre-cutover YAML for rollback. Verified the
+  active Modbus connection to the laptop and MQTT connection to the desktop.
+  TimescaleDB stored 24 consecutive complete polls and passed freshness.
+- The dedicated laptop simulator resumed under a new worker PID after
+  a targeted worker failure. The older simulator was still running.
+  Laptop reboot behavior for the new service remains to be verified.
+- Repeated the timed 60-second broker outage with all three devices.
+  The Pi published before ingest returned. TimescaleDB stored 104 complete
+  polls with zero missing sequences, incomplete polls or duplicate rows.
+  Retained the evidence under `logs/deploy/`.
+- Stopped the desktop simulator and removed its temporary firewall rule.
+  Removed the Pi cutover upload. Final online freshness was 1.126 seconds.
+  Physical cable and power restoration and desktop reboot remain pending.

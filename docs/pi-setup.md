@@ -78,6 +78,14 @@ dependencies. Bind only its selected lab interface and scope its inbound rule to
 the Pi. Stop the desktop simulator and remove its temporary rule after switching.
 Use the current verified address if a DHCP lease changes.
 
+The current laptop deployment uses the unattended `pi-gateway-simulator`
+Windows service, running as `LocalService` on Private Wi-Fi at `192.168.1.10:15020`.
+It runs a verified copy of `sim_plc.py` from `C:\ProgramData\Pi-Gateway-Lab` using
+the existing pinned simulator Python environment. Use that service for normal
+operation and recovery. The separate IPC simulator owns port `5020`. The
+Pi project's allow and block rules for `15020` are scoped to the laptop's Wi-Fi
+listener and permit the Pi's verified IPv4 address.
+
 ## 3. Stage and run the service · Sol
 
 Over verified SSH, check `cat /etc/os-release`, `uname -m`, `python3 --version`,
