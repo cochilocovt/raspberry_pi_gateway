@@ -55,3 +55,8 @@ disk or newly enumerated USB device. Suggested a direct USB port and the Pi
 Follow-up: Windows detected a 15.64 GB Generic Mass-Storage USB disk, separate
 from the four internal drives, and the dedicated ED25519 public key existed.
 The owner can match the capacity in Imager before writing.
+
+After the owner flashed and booted the Pi, the desktop resolved
+`pi-gateway.local` on the LAN. TCP port 22 and SSH key exchange worked.
+Host trust and authentication await a console fingerprint and username.
+Windows SSH Authentication Agent was disabled at the check.
