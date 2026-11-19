@@ -242,3 +242,12 @@ authenticated live snapshot, and analytics succeeded. The snapshot was 558 ms
 old, writes were disarmed, and analytics returned 126 strokes. Signed out
 the verification session. The owner's interactive command walkthrough was
 outside this access check.
+
+## 2026-11-19 · ETO work paused
+
+Vaibhav requested a pause. Verified both Pi gateway services were active
+and enabled and ETO writes were disarmed. Issued a clean systemd power-off.
+The desktop recorded both gateways offline at approximately 16:11:46 UTC
+and SSH timed out afterward. The desktop stack, Tailscale proxy, and laptop
+were outside the shutdown request. Added the ordered resume checklist to
+[open items](open-items.md).

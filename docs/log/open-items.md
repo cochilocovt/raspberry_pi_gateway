@@ -1,5 +1,22 @@
 # Open items
 
+## Paused by owner on 2026-11-19
+
+The Pi was shut down cleanly. Both Pi gateway services are enabled for the
+next boot. ETO simulator writes were disarmed before shutdown. The desktop
+stack, private Tailscale proxy, and laptop were left in place, so stored
+results remain available and live data will be stale while the Pi is off.
+
+| Order | Owner | Task when work resumes |
+|---|---|---|
+| 1 | Vaibhav, then Sol | Power on the Pi with Ethernet and its boot storage attached. Verify both services, time sync, fresh ETO and original simulator feeds, and that ETO writes start disarmed. |
+| 2 | Vaibhav and Sol | Optional owner walkthrough from a Tailscale device. Use a temporary simulator write window for Select Recipe, Start Test, and Stop After This Stroke, then disarm. |
+| 3 | Vaibhav and PLC programmer | Provide the released electrical drawings and I/O list, PLC/HMI models and project revisions, and approved force and dose test criteria. |
+| 4 | PLC programmer and Sol | Validate both measurement channels, agree the completed-stroke interface, and commission a separate read-only machine profile once hardware is available. |
+| 5 | Machine owner, plant IT, and Sol | Review each proposed production write individually and plan supervised approval tests after read-only acceptance. |
+| Optional | Vaibhav and Sol | Run dedicated laptop host reboot and abrupt Pi power-loss tests in an agreed bench window, if still needed. |
+
+
 | Work | Owner | Status |
 |---|---|---|
 | P01. Bootstrap a separate Git repository from IPC `ec90228` | Sol | Complete locally |
