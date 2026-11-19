@@ -149,3 +149,11 @@ The physical reconnection time and link light remain unconfirmed, so the
 recovery time could not be measured. Evidence is in
 `logs/deploy/pi-ethernet-acceptance.json`. Asked the owner to leave Ethernet
 connected and check the Pi's link light.
+
+The owner later confirmed reconnection. The Pi's kernel recorded Ethernet
+link-up at 12:53:37Z, NetworkManager restored its address at 12:53:40Z, and
+the same gateway process reconnected to MQTT at 12:54:01Z, about 24 seconds
+after link-up. SSH, Modbus to the laptop, and online database freshness all
+passed. A post-recovery window stored 39 consecutive complete polls. The
+earlier timeout ended before the cable was plugged back in. No service restart
+was needed. Power restoration and the desktop reboot checks remain open.
