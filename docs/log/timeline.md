@@ -138,3 +138,14 @@ Python environment and hash-verified NSSM binary.
 - Stopped the desktop simulator and removed its temporary firewall rule.
   Removed the Pi cutover upload. Final online freshness was 1.126 seconds.
   Physical cable and power restoration and desktop reboot remain pending.
+
+## 2026-11-19 · Physical Pi Ethernet test
+
+The owner was at the Pi. Confirmed online telemetry before requesting the
+Ethernet disconnect. SSH became unreachable and Mosquitto emitted the Pi's
+Last Will offline message at 12:43:53Z. Requested cable reconnection. The Pi
+did not return to SSH or MQTT before the monitor timed out at 12:47:11Z.
+The physical reconnection time and link light remain unconfirmed, so the
+recovery time could not be measured. Evidence is in
+`logs/deploy/pi-ethernet-acceptance.json`. Asked the owner to leave Ethernet
+connected and check the Pi's link light.
