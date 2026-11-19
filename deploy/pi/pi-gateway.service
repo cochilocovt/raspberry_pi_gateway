@@ -1,0 +1,24 @@
+[Unit]
+Description=Raspberry Pi Modbus to MQTT gateway
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi-gateway
+Group=pi-gateway
+WorkingDirectory=/opt/raspberry-pi-gateway/current/gateway
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/raspberry-pi-gateway/current/.venv/bin/python -m ipc_gateway --config /etc/raspberry-pi-gateway/gateway.yaml
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

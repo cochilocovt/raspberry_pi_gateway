@@ -1,0 +1,41 @@
+# Timeline
+
+## 2026-11-19 · Raspberry Pi project
+
+Vaibhav selected a fresh Raspberry Pi 5 (4 GB) and simulator-first acceptance.
+Bootstrapped this separate repository from IPC `ec90228`, with dedicated Compose
+ports and volumes, a read-only Pi service, deployment and recovery runbooks, and
+the Sol and Terra handoff setup.
+
+- Fresh Codex CLI launches reported GPT-6.2 Sol at medium and dispatched both
+  named Terra roles at their configured GPT-6.1 Terra low settings. The scout's
+  PowerShell workflow and `rg` lookup returned `CreateProcess: rejected: blocked by policy`.
+  The runner's `agent_task.py preflight` was refused by the same policy before an
+  edit or test. No child file changes. The lead checked the relevant sources and
+  completed the helper edits and validation. See the [scorecard](delegation-scorecard.jsonl).
+- Started Docker Desktop with the owner's approval. It also started the four old
+  IPC containers via their restart policies. Returned those containers to their
+  paused state and verified they exited. The new Pi stack is healthy on loopback.
+- Windows regression tests passed: 18 gateway, 19 workflow/health helpers, and
+  the targeted ingest shutdown test. Compose validated. WSL parsed the service
+  unit with a stand-in executable. The installed Pi executable and service user
+  are checked during deployment.
+- Desktop simulator telemetry stored 26 consecutive samples with all seven
+  metrics. Freshness passed with reading age 0.738 s. Grafana's datasource
+  passed and the browser rendered all nine panels with `pi-sim-01` selected.
+- The first one-minute replay lost sequence 28 during ingest shutdown. Added a
+  graceful queue drain before database close. The regression failed on the old
+  image and passed on the rebuilt image. The repeat had 121 samples with zero
+  missing sequences, incomplete polls or duplicate metric rows. Mosquitto was
+  down about 60 s. The gateway reconnected while ingest was still stopped.
+- In a separate desktop loopback simulation, checked disabled-control refusal,
+  Start and Stop with telemetry feedback, one execution of a duplicate ID, TTL
+  and other payload rejection, LOCAL refusal and heartbeat loss. The simulator
+  stopped with fault 9 after about 7.1 s as observed through telemetry. The
+  database retained the three duplicate-ID events. Stopped the temporary
+  gateways and simulators after the tests.
+
+Sanitized local evidence is under `logs/agent-runs/P04-desktop-smoke/` and
+`logs/agent-runs/P06-desktop-control/`. Pi and laptop commissioning, native
+service and cable/power checks, scoped LAN exposure and a desktop reboot window
+remain in [open items](open-items.md).
