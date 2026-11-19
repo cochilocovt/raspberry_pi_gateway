@@ -51,3 +51,7 @@ The owner reported that Imager and Windows could not see the card. Windows
 listed only the four internal drives, and a 32-second check found no removable
 disk or newly enumerated USB device. Suggested a direct USB port and the Pi
 5's built-in Network Install as a fallback using its own microSD slot.
+
+Follow-up: Windows detected a 15.64 GB Generic Mass-Storage USB disk, separate
+from the four internal drives, and the dedicated ED25519 public key existed.
+The owner can match the capacity in Imager before writing.

@@ -4,7 +4,7 @@
 |---|---|---|
 | P01. Bootstrap a separate Git repository from IPC `ec90228` | Sol | Complete locally |
 | P02. Configure roles and verify the fresh-chat handoff | Sol, Terra | Both roles dispatched. First work commands blocked by Windows policy. Lead completed the edits and checks. |
-| P03. Image the card, connect Ethernet and power, establish trusted SSH | Vaibhav, then Sol | Imager installed. Windows has not detected the card or reader. Try a direct USB port or Pi Network Install. |
+| P03. Image the card, connect Ethernet and power, establish trusted SSH | Vaibhav, then Sol | Windows sees a 15.64 GB USB disk and the dedicated public key exists. Awaiting card confirmation, flash and first boot. |
 | P04. Start the desktop stack and verify local smoke; then bind MQTT to the scoped LAN | Sol, Terra | Loopback stack and desktop smoke passed. LAN scope waits for verified Pi address. |
 | P04. Bring the spare laptop onto the bench LAN and run the dedicated simulator | Vaibhav, then Sol | Waiting for Pi and laptop |
 | P05. Validate the unit on the Pi and deploy the read-only service | Sol | Unit syntax checked under WSL with a stand-in executable. Native deployment waits for SSH. |
