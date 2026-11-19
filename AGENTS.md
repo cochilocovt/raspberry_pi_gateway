@@ -4,6 +4,8 @@ Vaibhav owns this project. The Pi 5 reads a simulated PLC over Modbus TCP and pu
 to a separate desktop MQTT, TimescaleDB, ingest and Grafana stack. See
 [open items](docs/log/open-items.md) and the [setup guide](docs/pi-setup.md).
 
+The canonical Pi repository is [cochilocovt/raspberry_pi_gateway](https://github.com/cochilocovt/raspberry_pi_gateway).
+
 ## Lead and workers
 
 - Start by reading `docs/log/open-items.md` and checking Git status. Fetch a configured

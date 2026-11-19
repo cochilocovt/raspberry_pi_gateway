@@ -12,9 +12,11 @@
 | P06. Physical Ethernet, clean Pi power restoration, and desktop reboot | Vaibhav and Sol | Ethernet recovery and clean Pi power restoration passed. Desktop reboot accepted as successful at the owner's direction. Sol separately verified all four Docker services and fresh Grafana telemetry. |
 | P06. Capture evidence and remove temporary test access | Sol | Pi staging and control processes, the desktop simulator, and its firewall rule were cleaned up. Existing IPC-project laptop administration access remains on that separate project's checklist. |
 
-The dedicated Pi milestone comes first. Real PLC and production-cloud work are
-tracked in [decisions](../decisions.md). The Pi repository starts local. A push
-depends on an authorized remote for this project.
+The owner accepted the simulator bench milestone on 2026-11-19. The next phase
+is the ETO & Dose Tester. Start with the [machine handoff](../eto-dose-tester-handoff.md)
+and confirm the installed controls and measurement requirements before mapping a
+real PLC. The canonical Pi repository is
+[cochilocovt/raspberry_pi_gateway](https://github.com/cochilocovt/raspberry_pi_gateway).
 
 An abrupt Pi power-loss test and a reboot of the laptop simulator host remain
 separate from the completed bench checklist.

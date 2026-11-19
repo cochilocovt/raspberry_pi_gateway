@@ -8,6 +8,17 @@ displays the machine state and trends.
 Windows desktop. The installed gateway reads only. Start/Stop and heartbeat tests
 use a separate simulator session.
 
+**Bench status (2026-11-19):** the laptop → Pi → desktop path is commissioned
+for simulator telemetry. The read-only Pi recovered from a process failure,
+clean reboot, Ethernet loss and clean power restoration. The three-device
+broker outage test recovered 104 complete polls with no gaps. See the
+[acceptance record](docs/log/timeline.md) for the measured results and the
+owner-accepted desktop reboot.
+
+**Next phase:** integrate the [ETO & Dose Tester](docs/eto-dose-tester-handoff.md)
+through a separate, read-only machine profile after the installed PLC interface
+and measurement chain are confirmed.
+
 - [First boot and deployment](docs/pi-setup.md)
 - [Acceptance tests and fault recovery](docs/bench-acceptance.md)
 - [Open items and who owns them](docs/log/open-items.md)

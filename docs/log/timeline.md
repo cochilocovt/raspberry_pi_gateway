@@ -179,3 +179,16 @@ running stack and freshness rather than observing Docker startup during a reboot
 All four containers were running. Grafana's TimescaleDB datasource returned
 all seven metrics for the latest online Pi sample, with age 1.387 seconds.
 Read-only evidence is in `logs/deploy/desktop-reboot-owner-confirmation-*`.
+
+## 2026-11-19 · Bench closeout and machine handoff
+
+Vaibhav closed the simulator bench milestone and identified the ETO & Dose
+Tester as the target for the next phase. Reviewed the Codex chat “Review ETO
+dose tester files” and the machine assessment at IPC commit `ec90228`.
+Recorded the [machine handoff](../eto-dose-tester-handoff.md), with pressing
+force and dispensed dose treated as two measurements for the same stroke.
+The first machine integration will be read-only after the installed controller,
+measurement chain and approved test requirements are confirmed.
+
+The desktop stack was online at the closeout check. Publishing scope is the
+Pi project's tracked source, docs and status in the private Pi repository.
